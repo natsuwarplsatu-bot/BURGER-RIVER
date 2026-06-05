@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burger River Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:
+    linear-gradient(180deg,#1c3622,#3f5a38,#7e8c64,#d0c9a2);
+    color:#efe8d6;
+    overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+    width:6px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(180deg,#8b6b41,#b18f5d);
+    border-radius:20px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+    padding:20px;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(to bottom,
+    rgba(5,39,18,.24),
+    rgba(5,39,18,.72)),
+    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    animation:zoomBg 18s ease-in-out infinite alternate;
+}
+
+/* WAVE */
+
+.hero::after{
+    content:'';
+    position:absolute;
+    bottom:-5px;
+    left:0;
+    width:200%;
+    height:140px;
+    background:url('https://svgshare.com/i/13vN.svg');
+    background-size:50% 100%;
+    opacity:.2;
+    animation:waveMove 12s linear infinite;
+}
+
+@keyframes waveMove{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(-50%);
+    }
+}
+
+@keyframes zoomBg{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.1);
+    }
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top,#081e10 5%,transparent);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    animation:fadeUp 1.5s ease;
+}
+
+.hero small{
+    letter-spacing:6px;
+    color:#d9c8a2;
+    font-size:12px;
+}
+
+.hero h1{
+    font-family:'Great Vibes',cursive;
+    font-size:95px;
+    margin-top:15px;
+    color:#f7f1d6;
+    text-shadow:
+    0 0 10px rgba(193,160,111,.75),
+    0 0 25px rgba(112,98,74,.45),
+    0 0 50px rgba(193,160,111,.35);
+}
+
+.hero p{
+    margin-top:20px;
+    line-height:1.9;
+    font-size:17px;
+    color:#e8dec6;
+}
+
+/* BUTTON */
+
+.btn{
+    display:inline-block;
+    margin-top:35px;
+    padding:15px 38px;
+    border-radius:60px;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    background:linear-gradient(45deg,#5f744f,#a88a52,#7a7753);
+    background-size:300% 300%;
+    animation:gradientMove 6s ease infinite;
+    box-shadow:0 10px 30px rgba(118,98,64,.45);
+    transition:.4s;
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.03);
+}
+
+@keyframes gradientMove{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* COUNTDOWN */
+
+.countdown{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.time{
+    width:90px;
+    height:90px;
+    border-radius:25px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    border:1px solid rgba(125,187,90,.18);
+}
+
+.time h1{
+    font-size:30px;
+    color:#c8f1a5;
+}
+
+/* SECTION */
+
+section{
+    padding:90px 20px;
+}
+
+.container{
+    max-width:1150px;
+    margin:auto;
+    padding:0 16px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.title h2{
+    font-size:42px;
+    color:#b7e597;
+}
+
+.title p{
+    margin-top:10px;
+    color:#dfe7cd;
+}
+
+/* CARD */
+
+.card{
+    background:rgba(239,232,211,.12);
+    border:1px solid rgba(164,138,100,.16);
+    backdrop-filter:blur(14px);
+    border-radius:35px;
+    padding:35px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:
+    0 10px 40px rgba(0,0,0,.35),
+    inset 0 0 20px rgba(169,145,102,.08);
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:240px;
+    height:240px;
+    background:rgba(181,152,98,.08);
+    border-radius:50%;
+    top:-90px;
+    right:-90px;
+}
+
+/* DETAIL */
+
+.detail-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+}
+
+.detail-box{
+    padding:32px;
+    border-radius:28px;
+    background:
+    linear-gradient(145deg,
+    rgba(193,162,111,.12),
+    rgba(250,244,224,.08));
+    border:1px solid rgba(164,138,100,.14);
+    transition:.6s;
+    transform:translateY(70px);
+    opacity:0;
+}
+
+.detail-box.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+.detail-box:hover{
+    transform:translateY(-10px) scale(1.02);
+    background:
+    linear-gradient(145deg,
+    rgba(193,162,111,.18),
+    rgba(250,244,224,.1));
+}
+
+.icon{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.detail-box h3{
+    margin-bottom:12px;
+    color:#b7e597;
+}
+
+.detail-box p{
+    line-height:1.8;
+    color:#f0f5de;
+}
+
+/* LIST */
+
+.list-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.list-box{
+    background:rgba(244,236,214,.12);
+    border:1px solid rgba(164,138,100,.14);
+    padding:32px;
+    border-radius:28px;
+    transition:.5s;
+}
+
+.list-box:hover{
+    transform:translateY(-8px);
+    background:rgba(244,236,214,.18);
+}
+
+.list-box h3{
+    margin-bottom:18px;
+    color:#b7e597;
+}
+
+.list-box ul{
+    padding-left:20px;
+    line-height:2.1;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:30px;
+    border:2px solid rgba(129,183,101,.08);
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+    transition:.5s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05) rotate(.5deg);
+}
+
+/* FOOTER */
+
+footer{
+    padding:80px 20px;
+    text-align:center;
+    background:#1b2e1f;
+}
+
+footer h2{
+    font-family:'Great Vibes',cursive;
+    font-size:55px;
+    color:#e6dab4;
+}
+
+footer p{
+    margin-top:15px;
+    color:#d8d1b8;
+}
+
+/* MUSIC */
+
+.music{
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:linear-gradient(180deg,#7f8a5f,#b89b5e);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+    cursor:pointer;
+    z-index:999;
+    box-shadow:0 5px 20px rgba(79,80,42,.4);
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.08);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* FADE */
+
+.fade{
+    opacity:0;
+    transform:translateY(70px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero{
+    padding:20px 12px;
+}
+
+.hero h1{
+    font-size:52px;
+}
+
+.hero p{
+    font-size:15px;
+}
+
+.btn{
+    padding:14px 28px;
+}
+
+.countdown{
+    gap:10px;
+}
+
+.time{
+    width:70px;
+    height:70px;
+}
+
+.time h1{
+    font-size:22px;
+}
+
+.title h2{
+    font-size:32px;
+}
+
+.card{
+    padding:25px;
+}
+
+.detail-box,
+.list-box{
+    padding:24px;
+}
+
+.list-grid,
+.detail-grid{
+    gap:18px;
+}
+
+.gallery img{
+    height:220px;
+}
+
+section{
+    padding:60px 16px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+        <small>UNDANGAN ALAM</small>
+
+        <h1>Burger River</h1>
+
+        <p>
+            Burger Rive Girls, anti wacana!!!
+        </p>
+
+        <a href="#detail" class="btn">Buka Undangan</a>
+
+        <div class="countdown">
+
+            <div class="time">
+                <h1 id="days">0</h1>
+                <span>Hari</span>
+            </div>
+
+            <div class="time">
+                <h1 id="hours">0</h1>
+                <span>Jam</span>
+            </div>
+
+            <div class="time">
+                <h1 id="minutes">0</h1>
+                <span>Menit</span>
+            </div>
+
+            <div class="time">
+                <h1 id="seconds">0</h1>
+                <span>Detik</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DETAIL -->
+
+<section id="detail">
+
+    <div class="container">
+
+        <div class="title fade">
+            <h2>Detail Acara</h2>
+            <p>Scroll perlahan untuk melihat undangan </p>
+        </div>
+
+        <div class="card">
+
+            <div class="detail-grid">
+
+                <div class="detail-box">
+
+                    <h3>Lokasi</h3>
+
+                    <p>
+                        Coffe Bangelan
+                    </p>
+                </div>
+
+                <div class="detail-box">
+                   
+
+                    <h3>Tanggal</h3>
+
+                    <p>
+                        Minggu,
+                        <br>
+                        14 Juni 2026
+                    </p>
+                </div>
+
+                <div class="detail-box">
+                    
+
+                    <h3>Tujuan</h3>
+
+                    <p>
+                        Healing after UAS
+                    </p>
+                </div>
+
+                <div class="detail-box">
+                  
+
+                    <h3>Dresscode</h3>
+
+                    <p>
+                        Outfit santai,
+                        <br>
+                        senyaman teman teman acuuu
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BAHAN -->
+
+<section>
+
+    <div class="container">
+
+        <div class="title fade">
+            <h2>Yang Harus Dibawa</h2>
+
+        </div>
+
+        <div class="list-grid">
+
+            <div class="list-box fade">
+
+                <h3>Bahan Burger</h3>
+
+                <ul>
+                    <li>Roti burger</li>
+                    <li>Daging burger</li>
+                    <li>Keju slice</li>
+                    <li>Sosis</li>
+                    <li>Selada & tomat</li>
+                    <li>Saus & mayonaise</li>
+                    <li>Blueband</li>
+                    <li>Nugget</li>
+                    <li>Kentang goreng</li>
+                    <li>Minyak daging</li>
+                    <li>Minuman (Individu)</li>
+                </ul>
+
+            </div>
+
+            <div class="list-box fade">
+
+                <h3> Alat</h3>
+
+                <ul>
+                    <li>Kompor portable</li>
+                    <li>Gas</li>
+                <li>karpet</li>
+                    <li>Tempat makanan</li>
+                    <li>Teflon / grill</li>
+                    <li>Sendok/sumpit</li>
+                    <li>Kuas blueband</li>
+                    <li>Tripot</li>
+                    <li>Tisu & plastik sampah</li>
+                    <li>Capit makanan</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+
+
+<script>
+
+/* SCROLL ANIMATION */
+
+const fades = document.querySelectorAll('.fade');
+const detailBox = document.querySelectorAll('.detail-box');
+
+window.addEventListener('scroll', ()=>{
+
+    fades.forEach(el=>{
+
+        const top = el.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+            el.classList.add('show');
+        }
+
+    });
+
+    detailBox.forEach((box,index)=>{
+
+        const top = box.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 50){
+
+            setTimeout(()=>{
+                box.classList.add('show');
+            }, index * 250);
+
+        }
+
+    });
+
+});
+
+/* MUSIC */
+
+
+/* COUNTDOWN */
+
+const targetDate = new Date("June 14, 2026 00:00:00").getTime();
+
+setInterval(()=>{
+
+    const now = new Date().getTime();
+
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000*60*60*24));
+    const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+
+},1000);
+
+</script>
+
+</body>
+</html>
